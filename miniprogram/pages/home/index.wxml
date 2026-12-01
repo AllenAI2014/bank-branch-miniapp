@@ -32,12 +32,17 @@
   <!-- 悬浮式 AI 语音极简录入舱 -->
   <view class="ai-dock-card">
     <view class="ai-dock-head">
-      <text class="ai-dock-title">一句话智能建单</text>
+      <view style="display:flex;align-items:center;gap:10rpx;">
+        <image src="/assets/icons/sparkle-gold.png" style="width:32rpx;height:32rpx;" mode="aspectFit" />
+        <text class="ai-dock-title">一句话智能建单</text>
+      </view>
       <text class="ai-dock-tag">语音 + AI 自动填表</text>
     </view>
     <view class="ai-input-row">
       <input class="ai-input" value="{{aiText}}" bindinput="onAiInput" confirm-type="send" bindconfirm="onLaunchAi" placeholder="说或输入需求，如：明天下午去财富广场拜访张总" />
-      <view class="mic-btn {{recording ? 'recording' : ''}}" bindtouchstart="onStartVoice" bindtouchend="onStopVoice" bindtap="onTapVoiceDemo">语音</view>
+      <view class="mic-btn {{recording ? 'recording' : ''}}" bindtouchstart="onStartVoice" bindtouchend="onStopVoice" bindtap="onTapVoiceDemo">
+        <image src="/assets/icons/mic-white.png" style="width:34rpx;height:34rpx;" mode="aspectFit" />
+      </view>
       <view class="send-btn" bindtap="onLaunchAi">识别</view>
     </view>
     <scroll-view scroll-x class="prompt-scroll">
@@ -62,12 +67,16 @@
 
     <view class="biz-grid">
       <view class="biz-item" wx:for="{{bizList}}" wx:key="key" data-type="{{item.key}}" bindtap="onGoForm">
-        <view class="biz-badge" style="background:{{item.accentBg}};color:{{item.accent}};">{{item.code}}</view>
+        <view class="biz-badge" style="background:{{item.accentBg}};">
+          <image class="biz-icon-img" src="/assets/icons/biz-{{item.key}}.png" mode="aspectFit" />
+        </view>
         <view class="biz-name">{{item.shortName}}</view>
         <view class="biz-mode">{{item.modeLabel}}</view>
       </view>
       <view class="biz-item" bindtap="onGoStats">
-        <view class="biz-badge" style="background:#EEF2F9;color:#15305B;">DATA</view>
+        <view class="biz-badge" style="background:#EEF2F9;">
+          <image class="biz-icon-img" src="/assets/icons/biz-stats.png" mode="aspectFit" />
+        </view>
         <view class="biz-name">数据统计</view>
         <view class="biz-mode">网点看板</view>
       </view>

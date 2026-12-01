@@ -1,6 +1,9 @@
 <view class="login-wrap">
   <view class="login-hero">
-    <view class="login-badge">城东中心支行 · 内部协同</view>
+    <view class="login-badge" style="display:inline-flex;align-items:center;gap:10rpx;">
+      <image src="/assets/icons/bank-gold.png" style="width:26rpx;height:26rpx;" mode="aspectFit" />
+      <text>城东中心支行 · 内部协同</text>
+    </view>
     <view class="login-title">网点赋能工作台</view>
     <view class="login-sub">语音与 AI 驱动的银行网点工单与审批小程序</view>
   </view>

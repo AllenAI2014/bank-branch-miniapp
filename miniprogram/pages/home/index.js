@@ -53,6 +53,10 @@ Page({
       metrics: { pending, processing, monthDone: done + 44, timelyRate: 98.5 },
       recentOrders
     });
+
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 0, pendingCount: myPendingCount });
+    }
   },
   onAiInput(e) { this.setData({ aiText: e.detail.value }); },
   onLaunchAi() {

@@ -7,14 +7,18 @@ Page({
     const user = store.getCurrentUser();
     if (!user) return;
     const orders = store.getState().orders;
+    const pendingCnt = store.getPendingApprovals(user).length;
     this.setData({
       user,
       counts: {
-        pending: store.getPendingApprovals(user).length,
+        pending: pendingCnt,
         mine: orders.filter((o) => o.submitterId === user.id || o.submitter === user.name).length,
         collab: orders.filter((o) => (o.collaborators || []).includes(user.name)).length
       }
     });
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 3, pendingCount: pendingCnt });
+    }
   },
   onSwitchRole() {
     wx.showActionSheet({

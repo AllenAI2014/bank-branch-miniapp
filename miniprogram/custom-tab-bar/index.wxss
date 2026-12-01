@@ -1,0 +1,94 @@
+.tabbar-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 2rpx solid rgba(13, 31, 60, 0.08);
+  padding: 10rpx 8rpx calc(14rpx + env(safe-area-inset-bottom));
+  z-index: 99;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #7C889B;
+}
+
+.tab-item.active {
+  color: #0D1F3C;
+  font-weight: 600;
+}
+
+.icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.tab-txt {
+  font-size: 21rpx;
+  margin-top: 4rpx;
+}
+
+.badge {
+  position: absolute;
+  top: -8rpx;
+  right: -18rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  padding: 0 8rpx;
+  border-radius: 999rpx;
+  background: #B93838;
+  color: #FFFFFF;
+  font-size: 18rpx;
+  font-weight: 700;
+  line-height: 30rpx;
+  text-align: center;
+  border: 2rpx solid #FFFFFF;
+}
+
+.tab-center {
+  width: 140rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-orb {
+  width: 96rpx;
+  height: 96rpx;
+  margin-top: -42rpx;
+  border-radius: 34rpx;
+  background: linear-gradient(145deg, #15305B 0%, #0D1F3C 100%);
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 12rpx 28rpx rgba(13, 31, 60, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-icon {
+  width: 46rpx;
+  height: 46rpx;
+}
+
+.center-txt {
+  font-size: 20rpx;
+  color: #8D682C;
+  font-weight: 600;
+  margin-top: 4rpx;
+}

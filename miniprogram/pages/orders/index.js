@@ -22,6 +22,10 @@ Page({
       app.globalData.ordersFilter = '';
     }
     this.refreshList();
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      const u = store.getCurrentUser();
+      this.getTabBar().setData({ selected: 1, pendingCount: u ? store.getPendingApprovals(u).length : 0 });
+    }
   },
   onSearch(e) {
     this.setData({ keyword: e.detail.value.trim() });

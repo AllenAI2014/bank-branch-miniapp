@@ -36,6 +36,9 @@ Page({
       handledList,
       displayList: this.data.subTab === 'pending' ? pendingList : handledList
     });
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 2, pendingCount: pendingList.length });
+    }
   },
   onSubTab(e) {
     const subTab = e.currentTarget.dataset.tab;

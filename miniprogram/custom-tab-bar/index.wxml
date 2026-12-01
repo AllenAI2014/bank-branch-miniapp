@@ -1,0 +1,31 @@
+<view class="tabbar-wrap">
+  <view class="tab-item {{selected === 0 ? 'active' : ''}}" data-index="0" data-path="/pages/home/index" bindtap="switchTab">
+    <image class="tab-icon" src="{{selected === 0 ? '/assets/icons/tab-home-active.png' : '/assets/icons/tab-home.png'}}" mode="aspectFit" />
+    <text class="tab-txt">工作台</text>
+  </view>
+
+  <view class="tab-item {{selected === 1 ? 'active' : ''}}" data-index="1" data-path="/pages/orders/index" bindtap="switchTab">
+    <image class="tab-icon" src="{{selected === 1 ? '/assets/icons/tab-orders-active.png' : '/assets/icons/tab-orders.png'}}" mode="aspectFit" />
+    <text class="tab-txt">工单</text>
+  </view>
+
+  <view class="tab-center" bindtap="onTapCenterAi">
+    <view class="center-orb">
+      <image class="center-icon" src="/assets/icons/mic-gold.png" mode="aspectFit" />
+    </view>
+    <text class="center-txt">AI建单</text>
+  </view>
+
+  <view class="tab-item {{selected === 2 ? 'active' : ''}}" data-index="2" data-path="/pages/approval/index" bindtap="switchTab">
+    <view class="icon-wrap">
+      <image class="tab-icon" src="{{selected === 2 ? '/assets/icons/tab-approval-active.png' : '/assets/icons/tab-approval.png'}}" mode="aspectFit" />
+      <text wx:if="{{pendingCount > 0}}" class="badge">{{pendingCount > 99 ? '99+' : pendingCount}}</text>
+    </view>
+    <text class="tab-txt">审批</text>
+  </view>
+
+  <view class="tab-item {{selected === 3 ? 'active' : ''}}" data-index="3" data-path="/pages/profile/index" bindtap="switchTab">
+    <image class="tab-icon" src="{{selected === 3 ? '/assets/icons/tab-profile-active.png' : '/assets/icons/tab-profile.png'}}" mode="aspectFit" />
+    <text class="tab-txt">我的</text>
+  </view>
+</view>

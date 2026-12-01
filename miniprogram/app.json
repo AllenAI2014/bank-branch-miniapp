@@ -18,6 +18,7 @@
     "backgroundColor": "#F4F5F8"
   },
   "tabBar": {
+    "custom": true,
     "color": "#7C889B",
     "selectedColor": "#0D1F3C",
     "backgroundColor": "#FFFFFF",
@@ -25,19 +26,27 @@
     "list": [
       {
         "pagePath": "pages/home/index",
-        "text": "工作台"
+        "text": "工作台",
+        "iconPath": "assets/icons/tab-home.png",
+        "selectedIconPath": "assets/icons/tab-home-active.png"
       },
       {
         "pagePath": "pages/orders/index",
-        "text": "工单"
+        "text": "工单",
+        "iconPath": "assets/icons/tab-orders.png",
+        "selectedIconPath": "assets/icons/tab-orders-active.png"
       },
       {
         "pagePath": "pages/approval/index",
-        "text": "审批"
+        "text": "审批",
+        "iconPath": "assets/icons/tab-approval.png",
+        "selectedIconPath": "assets/icons/tab-approval-active.png"
       },
       {
         "pagePath": "pages/profile/index",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/icons/tab-profile.png",
+        "selectedIconPath": "assets/icons/tab-profile-active.png"
       }
     ]
   },

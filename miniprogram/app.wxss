@@ -13,7 +13,7 @@ view, text, button, input, textarea {
 }
 
 .page-pad {
-  padding: 28rpx 28rpx 56rpx;
+  padding: 28rpx 28rpx calc(176rpx + env(safe-area-inset-bottom));
 }
 
 .card {
