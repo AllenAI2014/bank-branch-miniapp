@@ -1,0 +1,51 @@
+<view class="page-pad" wx:if="{{order}}">
+  <view class="voucher">
+    <view class="v-head">
+      <view class="v-top">
+        <text>{{typeInfo.name}} · {{typeInfo.modeLabel}}</text>
+        <text bindtap="onCopyId">{{order.id}} 复制</text>
+      </view>
+      <view class="v-title">{{order.title}}</view>
+      <view class="v-sub">
+        <text>提交人：{{order.submitter}}</text>
+        <text class="status-pill" style="color:{{statusMeta.color}};background:{{statusMeta.bg}};">{{statusMeta.label}}</text>
+      </view>
+    </view>
+
+    <view class="v-body">
+      <view class="kv-item" wx:for="{{kvList}}" wx:key="name">
+        <text class="kv-k">{{item.name}}</text>
+        <text class="kv-v">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-bottom:22rpx;"><view class="section-bar"></view>流程跟踪</view>
+    <view class="tl-item" wx:for="{{order.timeline}}" wx:key="time">
+      <view class="tl-dot {{item.state}}"></view>
+      <view class="tl-body">
+        <view class="tl-title">{{item.title}}</view>
+        <view class="tl-desc">{{item.desc}}</view>
+        <view class="tl-time">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{canApprove}}" class="card card-warm">
+    <view class="section-title" style="margin-bottom:18rpx;"><view class="section-bar"></view>审批处理</view>
+    <textarea class="approve-box" value="{{comment}}" bindinput="onComment" placeholder="可选：输入审批意见或驳回原因..." />
+    <view class="btn-row" style="margin-top:20rpx;">
+      <view class="btn-danger-outline" bindtap="onReject">驳回</view>
+      <view class="btn-ok" bindtap="onApprove">通过</view>
+    </view>
+  </view>
+
+  <view wx:if="{{canComplete}}" class="card">
+    <view class="btn-primary" bindtap="onComplete">确认办结归档</view>
+  </view>
+
+  <view wx:if="{{canCancel}}" class="card">
+    <view class="btn-danger-outline" bindtap="onCancel">撤销工单</view>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+.chat-page { display: flex; flex-direction: column; height: 100vh; background: #F4F5F8; }
+.chat-list { flex: 1; padding: 24rpx 28rpx; overflow-y: auto; }
+.bubble { max-width: 86%; padding: 20rpx 26rpx; border-radius: 28rpx; font-size: 27rpx; line-height: 1.55; margin-bottom: 20rpx; }
+.bubble.ai { background: #FFFFFF; border: 2rpx solid rgba(13, 31, 60, 0.06); border-top-left-radius: 8rpx; }
+.bubble.user { background: #0D1F3C; color: #FFFFFF; margin-left: auto; border-top-right-radius: 8rpx; }
+.extract-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
+  border: 2rpx solid rgba(198, 160, 98, 0.45); border-radius: 28rpx; padding: 26rpx; margin-bottom: 22rpx;
+}
+.ex-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16rpx; border-bottom: 2rpx dashed rgba(198, 160, 98, 0.35); margin-bottom: 16rpx; }
+.ex-title { font-size: 29rpx; font-weight: 700; color: #0D1F3C; }
+.ex-conf { font-size: 22rpx; color: #1D7A56; background: #EAF6F1; padding: 4rpx 14rpx; border-radius: 999rpx; font-weight: 600; }
+.ex-row { display: flex; justify-content: space-between; gap: 20rpx; font-size: 25rpx; margin-bottom: 12rpx; }
+.ex-k { color: #7C889B; flex-shrink: 0; }
+.ex-v { color: #101C2E; font-weight: 500; text-align: right; }
+.ex-warn { background: #FDF6E7; color: #B87D14; padding: 14rpx 18rpx; border-radius: 16rpx; font-size: 23rpx; margin-top: 8rpx; }
+.composer { background: #FFFFFF; border-top: 2rpx solid rgba(13, 31, 60, 0.08); padding: 14rpx 20rpx 36rpx; }
+.sample-bar { white-space: nowrap; margin-bottom: 14rpx; }
+.sample-pill { display: inline-block; padding: 8rpx 18rpx; border-radius: 999rpx; background: #F4F5F8; color: #48566A; font-size: 22rpx; margin-right: 12rpx; }
+.input-bar { display: flex; align-items: center; gap: 12rpx; }
+.voice-btn { padding: 0 20rpx; height: 72rpx; line-height: 72rpx; border-radius: 18rpx; background: linear-gradient(135deg, #D8B880, #A88142); color: #FFFFFF; font-size: 24rpx; font-weight: 600; }
+.chat-input { flex: 1; height: 72rpx; padding: 0 22rpx; border-radius: 18rpx; background: #F4F5F8; font-size: 27rpx; }
+.send-btn { padding: 0 24rpx; height: 72rpx; line-height: 72rpx; border-radius: 18rpx; background: #0D1F3C; color: #E8D2A9; font-size: 24rpx; font-weight: 600; }

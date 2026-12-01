@@ -1,0 +1,36 @@
+<view class="chat-page">
+  <scroll-view scroll-y class="chat-list" scroll-into-view="{{scrollToId}}">
+    <block wx:for="{{messages}}" wx:key="id">
+      <view id="{{item.id}}" wx:if="{{item.role === 'user'}}" class="bubble user">{{item.text}}</view>
+      <view id="{{item.id}}" wx:elif="{{item.type === 'extract'}}" class="extract-card">
+        <view class="ex-head">
+          <text class="ex-title">{{item.result.typeInfo.name}}</text>
+          <text class="ex-conf">置信度 {{item.result.confidence}}%</text>
+        </view>
+        <view class="ex-row" wx:for="{{item.result.extractedList}}" wx:for-item="f" wx:key="key">
+          <text class="ex-k">{{f.name}}</text>
+          <text class="ex-v">{{f.value}}</text>
+        </view>
+        <view wx:if="{{item.result.missing.length > 0}}" class="ex-warn">
+          尚缺 {{item.result.missing.length}} 项必填，可再说一句补充或进表单完善
+        </view>
+        <view class="btn-row" style="margin-top:20rpx;">
+          <view class="btn-outline" style="height:72rpx;line-height:68rpx;" data-idx="{{index}}" bindtap="onOpenForm">核对表单</view>
+          <view wx:if="{{item.result.missing.length === 0}}" class="btn-primary" style="height:72rpx;line-height:72rpx;" data-idx="{{index}}" bindtap="onDirectSubmit">一键提交</view>
+        </view>
+      </view>
+      <view id="{{item.id}}" wx:else class="bubble ai">{{item.text}}</view>
+    </block>
+  </scroll-view>
+
+  <view class="composer">
+    <scroll-view scroll-x class="sample-bar">
+      <text class="sample-pill" wx:for="{{samples}}" wx:key="key" data-text="{{item.samplePrompt}}" bindtap="onTapSample">{{item.shortName}}示例</text>
+    </scroll-view>
+    <view class="input-bar">
+      <view class="voice-btn" bindtap="onVoiceAction">语音</view>
+      <input class="chat-input" value="{{inputVal}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend" placeholder="描述需求，或追补时间与审批人..." />
+      <view class="send-btn" bindtap="onSend">发送</view>
+    </view>
+  </view>
+</view>

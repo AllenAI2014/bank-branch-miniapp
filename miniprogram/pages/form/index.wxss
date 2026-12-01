@@ -1,0 +1,21 @@
+.form-banner {
+  background: linear-gradient(135deg, #0D1F3C, #15305B); color: #FFFFFF;
+  border-radius: 26rpx; padding: 26rpx; display: flex; justify-content: space-between; align-items: center; margin-bottom: 22rpx;
+}
+.fb-title { font-size: 30rpx; font-weight: 700; color: #E8D2A9; }
+.fb-sub { font-size: 22rpx; color: rgba(247, 249, 252, 0.72); margin-top: 6rpx; }
+.seal-warn {
+  background: #F8F1E3; border: 2rpx solid rgba(198, 160, 98, 0.45); color: #0D1F3C;
+  border-radius: 20rpx; padding: 18rpx 22rpx; font-size: 24rpx; margin-bottom: 20rpx;
+}
+.f-group { margin-bottom: 28rpx; }
+.f-label { font-size: 26rpx; font-weight: 600; color: #101C2E; margin-bottom: 14rpx; }
+.req { color: #B93838; margin-left: 6rpx; }
+.f-input {
+  min-height: 80rpx; line-height: 80rpx; padding: 0 22rpx; border-radius: 18rpx;
+  border: 2rpx solid rgba(13, 31, 60, 0.14); background: #FFFFFF; font-size: 27rpx;
+}
+.f-textarea {
+  width: 100%; min-height: 150rpx; padding: 18rpx 22rpx; border-radius: 18rpx;
+  border: 2rpx solid rgba(13, 31, 60, 0.14); background: #FFFFFF; font-size: 27rpx;
+}

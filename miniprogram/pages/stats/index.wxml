@@ -1,0 +1,28 @@
+<view class="page-pad">
+  <view class="grid-2">
+    <view class="stat-box"><view class="s-num" style="color:#0D1F3C;">{{summary.total}}</view><view class="s-lab">总工单数</view></view>
+    <view class="stat-box"><view class="s-num" style="color:#B87D14;">{{summary.pending}}</view><view class="s-lab">待审批</view></view>
+    <view class="stat-box"><view class="s-num" style="color:#1F5199;">{{summary.processing}}</view><view class="s-lab">进行中</view></view>
+    <view class="stat-box"><view class="s-num" style="color:#1D7A56;">{{summary.done}}</view><view class="s-lab">已完成</view></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-bottom:22rpx;"><view class="section-bar"></view>7 类工单分布</view>
+    <view class="bar-row" wx:for="{{typeBars}}" wx:key="key">
+      <text class="bar-name">{{item.name}}</text>
+      <view class="bar-track"><view class="bar-fill" style="width:{{item.width}}%;background:{{item.color}};"></view></view>
+      <text class="bar-val">{{item.count}} ({{item.pct}}%)</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-bottom:22rpx;"><view class="section-bar"></view>近 6 个月趋势</view>
+    <view class="trend-row">
+      <view class="trend-col" wx:for="{{trends}}" wx:key="month">
+        <text class="t-val">{{item.val}}</text>
+        <view class="t-bar {{item.isNow ? 'now' : ''}}" style="height:{{item.height}}rpx;"></view>
+        <text class="t-mon">{{item.month}}</text>
+      </view>
+    </view>
+  </view>
+</view>

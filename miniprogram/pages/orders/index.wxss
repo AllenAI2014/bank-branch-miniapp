@@ -1,0 +1,5 @@
+.filter-bar { background: #FFFFFF; padding: 20rpx 28rpx 18rpx; border-bottom: 2rpx solid rgba(13, 31, 60, 0.06); }
+.search-input { height: 72rpx; background: #F4F5F8; border-radius: 18rpx; padding: 0 24rpx; font-size: 26rpx; margin-bottom: 18rpx; }
+.tab-scroll { white-space: nowrap; }
+.f-pill { display: inline-block; padding: 10rpx 24rpx; border-radius: 999rpx; background: #F4F5F8; color: #48566A; font-size: 24rpx; margin-right: 12rpx; }
+.f-pill.active { background: #0D1F3C; color: #E8D2A9; font-weight: 600; }

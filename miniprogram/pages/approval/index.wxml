@@ -1,0 +1,30 @@
+<view class="page-pad">
+  <view class="sub-tabs">
+    <view class="sub-tab {{subTab === 'pending' ? 'active' : ''}}" data-tab="pending" bindtap="onSubTab">待我审批 ({{pendingList.length}})</view>
+    <view class="sub-tab {{subTab === 'handled' ? 'active' : ''}}" data-tab="handled" bindtap="onSubTab">我已处理 ({{handledList.length}})</view>
+  </view>
+
+  <view wx:if="{{subTab === 'pending' && pendingList.length === 0}}" class="card card-warm" style="text-align:center;padding:52rpx 32rpx;">
+    <view style="font-size:30rpx;font-weight:700;color:#0D1F3C;">当前岗位暂无待审批工单</view>
+    <view style="font-size:24rpx;color:#48566A;margin:16rpx 0 28rpx;">当前身份：{{user.name}}（{{user.role}}）。可一键切换网点负责人或支行行长体验审批流。</view>
+    <view class="btn-primary" style="display:inline-block;padding:0 40rpx;" bindtap="onSwitchRole">切换审批岗位</view>
+  </view>
+
+  <view wx:elif="{{displayList.length === 0}}" class="empty-box">暂无审批记录</view>
+
+  <view class="order-card" wx:for="{{displayList}}" wx:key="id" data-id="{{item.id}}" bindtap="onGoDetail">
+    <view class="order-head">
+      <text class="type-pill" style="color:{{item.typeAccent}};background:{{item.typeBg}};">{{item.typeName}}</text>
+      <text class="status-pill" style="color:{{item.statusColor}};background:{{item.statusBg}};">{{item.statusLabel}}</text>
+    </view>
+    <view class="order-title">{{item.title}}</view>
+    <view class="order-meta">
+      <text>{{item.date}} {{item.time}}</text>
+      <text>提交人：{{item.submitter}}</text>
+    </view>
+    <view wx:if="{{subTab === 'pending'}}" class="btn-row" style="margin-top:22rpx;">
+      <view class="btn-danger-outline" data-id="{{item.id}}" catchtap="onQuickReject">驳回</view>
+      <view class="btn-ok" data-id="{{item.id}}" catchtap="onQuickApprove">通过</view>
+    </view>
+  </view>
+</view>

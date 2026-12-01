@@ -1,0 +1,30 @@
+<view>
+  <view class="filter-bar">
+    <input class="search-input" value="{{keyword}}" bindinput="onSearch" placeholder="搜索工单编号、标题、提交人..." />
+    <scroll-view scroll-x class="tab-scroll">
+      <view
+        class="f-pill {{activeFilter === item.key ? 'active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onTab"
+      >{{item.label}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="page-pad">
+    <view wx:if="{{list.length === 0}}" class="empty-box">暂无符合条件的工单</view>
+    <view class="order-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onGoDetail">
+      <view class="order-head">
+        <text class="type-pill" style="color:{{item.typeAccent}};background:{{item.typeBg}};">{{item.typeName}}</text>
+        <text class="status-pill" style="color:{{item.statusColor}};background:{{item.statusBg}};">{{item.statusLabel}}</text>
+      </view>
+      <view class="order-title">{{item.title}}</view>
+      <view class="order-meta">
+        <text>{{item.date}} {{item.time}}</text>
+        <text>提交：{{item.submitter}}</text>
+        <text>处理：{{item.reviewer}}</text>
+      </view>
+    </view>
+  </view>
+</view>

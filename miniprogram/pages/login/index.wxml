@@ -1,0 +1,36 @@
+<view class="login-wrap">
+  <view class="login-hero">
+    <view class="login-badge">城东中心支行 · 内部协同</view>
+    <view class="login-title">网点赋能工作台</view>
+    <view class="login-sub">语音与 AI 驱动的银行网点工单与审批小程序</view>
+  </view>
+
+  <view class="login-card">
+    <view class="field-item">
+      <text class="field-label">员工工号 / 手机号</text>
+      <input class="field-input" value="{{account}}" bindinput="onAccount" placeholder="输入工号(如 YH01028)或手机号" />
+    </view>
+    <view class="field-item">
+      <text class="field-label">登录密码</text>
+      <input class="field-input" password value="{{password}}" bindinput="onPassword" placeholder="演示密码：123456" />
+    </view>
+
+    <view class="btn-primary" bindtap="onSubmitLogin">安全登录工作台</view>
+    <view class="wx-quick-btn" bindtap="onWechatLogin">微信企业身份一键登录（演示）</view>
+
+    <view class="divider-tip">或选择网点岗位一键体验业务闭环</view>
+
+    <view class="role-grid">
+      <view class="role-card" wx:for="{{users}}" wx:key="id" data-id="{{item.id}}" bindtap="onQuickRole">
+        <view class="role-top">
+          <view class="avatar">{{item.avatarText}}</view>
+          <view>
+            <view class="role-name">{{item.name}}</view>
+            <view class="role-post">{{item.role}}</view>
+          </view>
+        </view>
+        <view class="role-tag">{{item.roleTag}}</view>
+      </view>
+    </view>
+  </view>
+</view>

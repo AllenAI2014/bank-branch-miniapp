@@ -1,0 +1,23 @@
+{
+  "description": "网点赋能工具 - 银行网点工单与审批小程序（零后端本地闭环演示版）",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.0",
+  "appid": "touristappid",
+  "projectname": "bank-branch-empowerment-miniapp",
+  "condition": {}
+}

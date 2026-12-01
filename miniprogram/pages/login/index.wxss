@@ -1,0 +1,42 @@
+.login-wrap {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0D1F3C 0%, #15305B 36%, #F4F5F8 36.1%, #F4F5F8 100%);
+  padding: 40rpx 28rpx 60rpx;
+}
+.login-hero { color: #FFFFFF; padding: 12rpx 8rpx 44rpx; }
+.login-badge {
+  display: inline-block; padding: 8rpx 20rpx; border-radius: 999rpx;
+  background: rgba(216, 184, 128, 0.16); border: 2rpx solid rgba(216, 184, 128, 0.36);
+  color: #E8D2A9; font-size: 22rpx; font-weight: 600; margin-bottom: 18rpx;
+}
+.login-title { font-size: 46rpx; font-weight: 700; }
+.login-sub { font-size: 25rpx; color: rgba(247, 249, 252, 0.75); margin-top: 10rpx; }
+.login-card { background: #FFFFFF; border-radius: 36rpx; padding: 36rpx 30rpx; box-shadow: 0 16rpx 48rpx rgba(13, 31, 60, 0.12); }
+.field-item { margin-bottom: 26rpx; }
+.field-label { display: block; font-size: 26rpx; font-weight: 600; color: #101C2E; margin-bottom: 12rpx; }
+.field-input {
+  height: 84rpx; padding: 0 24rpx; border-radius: 20rpx; border: 2rpx solid rgba(13, 31, 60, 0.15);
+  background: #FAFBFD; font-size: 28rpx;
+}
+.wx-quick-btn {
+  margin-top: 20rpx; height: 82rpx; line-height: 82rpx; text-align: center;
+  border-radius: 22rpx; background: #F0F9F4; color: #16794B;
+  border: 2rpx solid rgba(22, 121, 75, 0.22); font-size: 27rpx; font-weight: 600;
+}
+.divider-tip { text-align: center; font-size: 23rpx; color: #7C889B; margin: 32rpx 0 24rpx; }
+.role-grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.role-card {
+  width: 48.5%; background: #F4F5F8; border-radius: 22rpx; padding: 20rpx;
+  border: 2rpx solid rgba(13, 31, 60, 0.06); margin-bottom: 18rpx;
+}
+.role-top { display: flex; align-items: center; gap: 14rpx; }
+.avatar {
+  width: 60rpx; height: 60rpx; border-radius: 50%; background: #0D1F3C; color: #E8D2A9;
+  text-align: center; line-height: 60rpx; font-size: 26rpx; font-weight: 700;
+}
+.role-name { font-size: 27rpx; font-weight: 600; }
+.role-post { font-size: 21rpx; color: #7C889B; }
+.role-tag {
+  display: inline-block; margin-top: 14rpx; font-size: 20rpx; padding: 4rpx 12rpx;
+  border-radius: 10rpx; background: rgba(13, 31, 60, 0.06); color: #1E437A;
+}

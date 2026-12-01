@@ -1,0 +1,93 @@
+<view wx:if="{{user}}">
+  <!-- 私行蓝金头卡 -->
+  <view class="hero-band">
+    <view class="user-row">
+      <view>
+        <view class="greeting">{{greeting}}，{{user.name}}</view>
+        <view class="branch">{{user.branch}} · {{user.role}}（{{user.empNo}}）</view>
+      </view>
+      <view class="role-btn" bindtap="onSwitchRole">切岗位</view>
+    </view>
+
+    <view class="kpi-grid">
+      <view class="kpi-item" data-filter="pending" bindtap="onGoOrders">
+        <view class="kpi-num">{{metrics.pending}}</view>
+        <view class="kpi-lab">待审批</view>
+      </view>
+      <view class="kpi-item" data-filter="processing" bindtap="onGoOrders">
+        <view class="kpi-num">{{metrics.processing}}</view>
+        <view class="kpi-lab">进行中</view>
+      </view>
+      <view class="kpi-item" data-filter="done" bindtap="onGoOrders">
+        <view class="kpi-num">{{metrics.monthDone}}</view>
+        <view class="kpi-lab">本月完成</view>
+      </view>
+      <view class="kpi-item" bindtap="onGoStats">
+        <view class="kpi-num">{{metrics.timelyRate}}%</view>
+        <view class="kpi-lab">及时处理率</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮式 AI 语音极简录入舱 -->
+  <view class="ai-dock-card">
+    <view class="ai-dock-head">
+      <text class="ai-dock-title">一句话智能建单</text>
+      <text class="ai-dock-tag">语音 + AI 自动填表</text>
+    </view>
+    <view class="ai-input-row">
+      <input class="ai-input" value="{{aiText}}" bindinput="onAiInput" confirm-type="send" bindconfirm="onLaunchAi" placeholder="说或输入需求，如：明天下午去财富广场拜访张总" />
+      <view class="mic-btn {{recording ? 'recording' : ''}}" bindtouchstart="onStartVoice" bindtouchend="onStopVoice" bindtap="onTapVoiceDemo">语音</view>
+      <view class="send-btn" bindtap="onLaunchAi">识别</view>
+    </view>
+    <scroll-view scroll-x class="prompt-scroll">
+      <view class="prompt-chip" wx:for="{{quickPrompts}}" wx:key="label" data-text="{{item.text}}" bindtap="onTapPrompt">{{item.label}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 待审批强提示 -->
+  <view wx:if="{{myPendingCount > 0}}" class="pending-banner" bindtap="onGoApproval">
+    <view>
+      <view class="pb-title">您有 {{myPendingCount}} 笔工单待审批处理</view>
+      <view class="pb-sub">点击进入审批中心一键通过或驳回</view>
+    </view>
+    <text class="pb-go">去处理 ›</text>
+  </view>
+
+  <view class="page-pad" style="padding-top: 8rpx;">
+    <view class="section-head">
+      <view class="section-title"><view class="section-bar"></view>快速发起工单</view>
+      <view class="section-link" bindtap="onOpenAiPage">AI 对话助手 ›</view>
+    </view>
+
+    <view class="biz-grid">
+      <view class="biz-item" wx:for="{{bizList}}" wx:key="key" data-type="{{item.key}}" bindtap="onGoForm">
+        <view class="biz-badge" style="background:{{item.accentBg}};color:{{item.accent}};">{{item.code}}</view>
+        <view class="biz-name">{{item.shortName}}</view>
+        <view class="biz-mode">{{item.modeLabel}}</view>
+      </view>
+      <view class="biz-item" bindtap="onGoStats">
+        <view class="biz-badge" style="background:#EEF2F9;color:#15305B;">DATA</view>
+        <view class="biz-name">数据统计</view>
+        <view class="biz-mode">网点看板</view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <view class="section-title"><view class="section-bar"></view>最近工单动态</view>
+      <view class="section-link" data-filter="all" bindtap="onGoOrders">查看全部 ›</view>
+    </view>
+
+    <view class="order-card" wx:for="{{recentOrders}}" wx:key="id" data-id="{{item.id}}" bindtap="onGoDetail">
+      <view class="order-head">
+        <text class="type-pill" style="color:{{item.typeAccent}};background:{{item.typeBg}};">{{item.typeName}}</text>
+        <text class="status-pill" style="color:{{item.statusColor}};background:{{item.statusBg}};">{{item.statusLabel}}</text>
+      </view>
+      <view class="order-title">{{item.title}}</view>
+      <view class="order-meta">
+        <text>{{item.date}} {{item.time}}</text>
+        <text>提交：{{item.submitter}}</text>
+      </view>
+    </view>
+  </view>
+</view>

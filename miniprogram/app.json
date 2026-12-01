@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/login/index",
+    "pages/orders/index",
+    "pages/approval/index",
+    "pages/profile/index",
+    "pages/ai-chat/index",
+    "pages/form/index",
+    "pages/detail/index",
+    "pages/stats/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0D1F3C",
+    "navigationBarTitleText": "网点赋能",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F4F5F8"
+  },
+  "tabBar": {
+    "color": "#7C889B",
+    "selectedColor": "#0D1F3C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "工作台"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "工单"
+      },
+      {
+        "pagePath": "pages/approval/index",
+        "text": "审批"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,69 @@
+<view class="page-pad">
+  <view class="form-banner">
+    <view>
+      <view class="fb-title">{{typeInfo.name}}</view>
+      <view class="fb-sub">{{typeInfo.modeLabel}} · 点击胶囊快速选填，支持语音预填</view>
+    </view>
+    <view class="btn-gold" style="height:64rpx;line-height:64rpx;padding:0 22rpx;font-size:23rpx;" bindtap="onVoiceFill">语音填表</view>
+  </view>
+
+  <view wx:if="{{sealOutWarning}}" class="seal-warn">
+    已选择印章外带使用，按网点合规规范已为您自动推荐审批人为「支行行长-周行长」。
+  </view>
+
+  <view class="card">
+    <view class="f-group" wx:for="{{fieldsDef}}" wx:key="key">
+      <view class="f-label">{{item.name}}<text wx:if="{{item.required}}" class="req">*</text></view>
+
+      <!-- 胶囊快选 -->
+      <view wx:if="{{item.type === 'select'}}">
+        <view
+          class="choice-chip {{values[item.key] === opt ? 'active' : ''}}"
+          wx:for="{{item.options}}"
+          wx:for-item="opt"
+          wx:key="*this"
+          data-key="{{item.key}}"
+          data-val="{{opt}}"
+          bindtap="onPickChip"
+        >{{opt}}</view>
+      </view>
+
+      <!-- 日期选择 -->
+      <picker wx:elif="{{item.type === 'date'}}" mode="date" value="{{values[item.key]}}" data-key="{{item.key}}" bindchange="onInput">
+        <view class="f-input">{{values[item.key] || '点击选择日期'}}</view>
+      </picker>
+
+      <!-- 时间选择 -->
+      <picker wx:elif="{{item.type === 'time'}}" mode="time" value="{{values[item.key]}}" data-key="{{item.key}}" bindchange="onInput">
+        <view class="f-input">{{values[item.key] || '点击选择时间'}}</view>
+      </picker>
+
+      <!-- 多行文本 -->
+      <textarea
+        wx:elif="{{item.type === 'textarea'}}"
+        class="f-textarea"
+        auto-height
+        value="{{values[item.key]}}"
+        placeholder="{{item.placeholder || '请输入'}}"
+        data-key="{{item.key}}"
+        bindinput="onInput"
+      />
+
+      <!-- 文本或数字 -->
+      <input
+        wx:else
+        class="f-input"
+        type="{{item.type === 'number' ? 'digit' : 'text'}}"
+        value="{{values[item.key]}}"
+        placeholder="{{item.placeholder || '请输入'}}"
+        data-key="{{item.key}}"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="btn-row" style="margin-top:34rpx;">
+      <view class="btn-outline" bindtap="onSaveDraft">保存草稿</view>
+      <view class="btn-primary" bindtap="onSubmit">提交审批</view>
+    </view>
+  </view>
+</view>

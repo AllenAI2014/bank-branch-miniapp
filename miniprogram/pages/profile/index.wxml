@@ -1,0 +1,27 @@
+<view class="page-pad" wx:if="{{user}}">
+  <view class="p-hero">
+    <view class="p-row">
+      <view class="p-avatar">{{user.avatarText}}</view>
+      <view>
+        <view class="p-name">{{user.name}} · {{user.role}}</view>
+        <view class="p-sub">{{user.branch}} · 工号 {{user.empNo}}</view>
+      </view>
+    </view>
+    <view class="p-foot">
+      <text>{{user.roleTag}}</text>
+      <text class="p-switch" bindtap="onSwitchRole">切换体验岗位 ›</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="m-item" bindtap="onGoApproval"><text>待我审批</text><text class="m-val">{{counts.pending}} 条 ›</text></view>
+    <view class="m-item" data-filter="mine" bindtap="onGoOrders"><text>我发起的</text><text class="m-val">{{counts.mine}} 条 ›</text></view>
+    <view class="m-item" data-filter="collab" bindtap="onGoOrders"><text>我协办的</text><text class="m-val">{{counts.collab}} 条 ›</text></view>
+    <view class="m-item" bindtap="onGoStats"><text>数据统计</text><text class="m-val">实时看板 ›</text></view>
+  </view>
+
+  <view class="card">
+    <view class="m-item" bindtap="onReset"><text>重置演示数据</text><text class="m-val">恢复初始 ›</text></view>
+    <view class="m-item" bindtap="onLogout"><text style="color:#B93838;">退出登录</text><text class="m-val">›</text></view>
+  </view>
+</view>

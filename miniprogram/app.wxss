@@ -1,0 +1,204 @@
+/* 网点赋能 · 经典私行蓝金风全局样式 */
+page {
+  background-color: #F4F5F8;
+  color: #101C2E;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+view, text, button, input, textarea {
+  box-sizing: border-box;
+}
+
+.page-pad {
+  padding: 28rpx 28rpx 56rpx;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 28rpx;
+  border: 2rpx solid rgba(13, 31, 60, 0.07);
+  box-shadow: 0 4rpx 16rpx rgba(13, 31, 60, 0.04);
+  margin-bottom: 24rpx;
+}
+
+.card-warm {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
+  border-color: rgba(198, 160, 98, 0.42);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28rpx 4rpx 18rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #101C2E;
+  display: flex;
+  align-items: center;
+}
+
+.section-bar {
+  width: 6rpx;
+  height: 26rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #D8B880, #A88142);
+  margin-right: 12rpx;
+}
+
+.section-link {
+  font-size: 25rpx;
+  color: #1E437A;
+  font-weight: 500;
+}
+
+/* 按钮体系 */
+.btn-primary {
+  background: linear-gradient(135deg, #15305B 0%, #0D1F3C 100%);
+  color: #E8D2A9;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 22rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  padding: 0 32rpx;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #D8B880 0%, #A88142 100%);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  height: 74rpx;
+  line-height: 74rpx;
+  text-align: center;
+  padding: 0 28rpx;
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: #15305B;
+  border: 2rpx solid rgba(13, 31, 60, 0.2);
+  font-size: 27rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  height: 80rpx;
+  line-height: 76rpx;
+  text-align: center;
+  padding: 0 24rpx;
+}
+
+.btn-ok {
+  background: #1D7A56;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: 18rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+}
+
+.btn-danger-outline {
+  background: #FFFFFF;
+  color: #B93838;
+  border: 2rpx solid rgba(185, 56, 56, 0.4);
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: 18rpx;
+  height: 72rpx;
+  line-height: 68rpx;
+  text-align: center;
+}
+
+.btn-row {
+  display: flex;
+  gap: 18rpx;
+}
+
+.btn-row > view,
+.btn-row > button {
+  flex: 1;
+}
+
+/* 标签与徽章 */
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 14rpx;
+  border-radius: 14rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.order-card {
+  background: #FFFFFF;
+  border-radius: 26rpx;
+  padding: 26rpx 28rpx;
+  border: 2rpx solid rgba(13, 31, 60, 0.07);
+  margin-bottom: 20rpx;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.order-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #101C2E;
+  margin-bottom: 14rpx;
+}
+
+.order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx 24rpx;
+  font-size: 23rpx;
+  color: #7C889B;
+}
+
+.choice-chip {
+  display: inline-block;
+  padding: 12rpx 22rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid rgba(13, 31, 60, 0.14);
+  background: #FFFFFF;
+  color: #48566A;
+  font-size: 24rpx;
+  margin: 0 12rpx 12rpx 0;
+}
+
+.choice-chip.active {
+  background: #0D1F3C;
+  border-color: #0D1F3C;
+  color: #E8D2A9;
+  font-weight: 600;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 80rpx 36rpx;
+  color: #7C889B;
+}
