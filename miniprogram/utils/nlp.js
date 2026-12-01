@@ -10,7 +10,7 @@ function parseNum(s) {
   if (!s) return null;
   if (/^\d+$/.test(s)) return parseInt(s, 10);
   if (s === '十') return 10;
-  return CN_NUM[s] ?? null;
+  return CN_NUM[s] !== undefined ? CN_NUM[s] : null;
 }
 
 function detectIntent(text) {

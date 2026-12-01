@@ -7,6 +7,11 @@ Page({
     password: '123456',
     users: DEMO_USERS
   },
+  onLoad() {
+    if (store.getCurrentUser()) {
+      wx.switchTab({ url: '/pages/home/index' });
+    }
+  },
   onAccount(e) { this.setData({ account: e.detail.value }); },
   onPassword(e) { this.setData({ password: e.detail.value }); },
   onSubmitLogin() {
